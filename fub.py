@@ -1,0 +1,32 @@
+#!/usr/bin/env python3
+import io
+import os
+import sys
+import urllib.request
+import zipfile
+
+RELEASES_BASE = "https://raw.githubusercontent.com/Mrxe11/fub/main"
+DEST = os.path.join(os.path.expanduser("~"), "sourcefinal_run")
+
+
+def main():
+    print("• جار جلب آخر نسخة ...")
+    try:
+        data = urllib.request.urlopen(f"{RELEASES_BASE}/fub.zip", timeout=30).read()
+    except Exception as e:
+        print(f"فشل الجلب: {e}")
+        sys.exit(1)
+
+    os.makedirs(DEST, exist_ok=True)
+    zipfile.ZipFile(io.BytesIO(data)).extractall(DEST)
+
+    binary = os.path.join(DEST, "sourcefinal")
+    os.chmod(binary, 0o755)
+
+    print("• تم الجلب، جار التشغيل ...")
+    os.chdir(DEST)
+    os.execv(binary, [binary])
+
+
+if __name__ == "__main__":
+    main()
