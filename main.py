@@ -21,9 +21,11 @@ def main():
 
     os.makedirs(DEST, exist_ok=True)
     binary = os.path.join(DEST, "sourcefinal")
-    with open(binary, "wb") as f:
+    tmp = binary + ".new"
+    with open(tmp, "wb") as f:
         f.write(data)
-    os.chmod(binary, 0o755)
+    os.chmod(tmp, 0o755)
+    os.replace(tmp, binary)
 
     print("• تم الجلب، جار التشغيل ...")
     os.chdir(DEST)
